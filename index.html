@@ -75,6 +75,8 @@ svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 .mk circle.dot{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .mk.on circle.dot{fill:var(--acc);stroke:var(--acc)}
 .mk text{fill:var(--ink)}
+.mk.zn.on text{fill:var(--acc);font-weight:600}
+.mk.zn ellipse.hit{pointer-events:all}
 @media(min-width:901px){.stage{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.fig,.panel{position:sticky;top:16px;height:min(calc(100vh - 32px),860px)}.panel{overflow-y:auto}}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.fig{height:min(110vw,600px)}}
 @media(max-width:600px){body{font-size:16px}.legend{font-size:11px;max-width:92%;left:6px;bottom:6px}.rail{gap:0 14px}}
@@ -126,17 +128,17 @@ const S=[
  file:'The map in its purest form: Luke Davis writes a report with the state map on his wall. In the Party\'s geography, he notes, Singapore "is but an offshoot of Malaya."',
  inside:'Ah Mei, Captured Enemy Personnel No. 234, walks into this office grinning, and turns informer to buy back her life.',
  prompt:'The novel contains its own colonial map. How does the "lobster claw" image make the map an aggressor?'},
-{c:0,t:'The Hospital at night',place:'General Hospital, Johore Bahru',kind:'approx',ll:[103.745,1.4585],v:JB,ch:'A Shallow Dark Ravine',pp:'29–32',
+{c:0,t:'The Hospital at night',place:'General Hospital, Johore Bahru',kind:'real',ll:[103.7459,1.4586],v:JB,ch:'A Shallow Dark Ravine',pp:'29–32',
  q:[['as if, at the bottom, living was only that, the walking of one long night-filled corridor, the treading of an endless, shallow, dark ravine.','p. 29']],
  file:'A public building "of prodigious size," with wards eighty yards long and doctors who speak only English.',
  inside:'At night the patients speak in their own languages, and the narrator hears what the interpreters never pass on to "those who decide their fate."',
  prompt:'Language as a map: how does translation distort the territory the rulers see?'},
-{c:1,t:'Todak New Village',place:'Todak (fictional), a "bad spot"',kind:'float',at:[103.2,2.1],zone:[[103.6,1.66],[103.06,2.01],[103.02,2.38]],v:WIRE,ch:'No Fruit but Thorns',pp:'97–116',
+{c:1,t:'Todak New Village',place:'Todak (fictional), a "bad spot"',kind:'float',zone:[[103.3,1.87]],r:100,v:WIRE,ch:'No Fruit but Thorns',pp:'97–116',
  q:[['giving me, so long ago, the habit and the taste of the barbed wire. I have come back to it, as a familiar landscape.','Father Destier, p. 97'],['no man between sixteen and thirty years. Not one.','p. 105'],['It\'s New Village now, so you\'ll have to take that off and re-write it.','p. 107']],
  file:'"Todak Resettlement Area," renamed New Village by a new signboard. The high ground is wired first and the swamp later, and the poorest families are pushed down into it.',
  inside:'The village is full of women and children; its men are Inside. The Resettlement Officer is found dead on his own wire.',
  prompt:'Todak floats over real places the novel names as bad spots: Kulai, Labis, Yong Peng. What does it mean to map a place that is everywhere and nowhere?'},
-{c:1,t:'The gate at dawn',place:'An unnamed wired-in labour village (fictional)',kind:'float',also:[7],zone:[[103.222,2.13]],r:22,v:WIRE,ch:'Shades in the Pitiless Rain',pp:'38–39',
+{c:1,t:'The gate at dawn',place:'An unnamed wired-in labour village (fictional)',kind:'float',also:[7],zone:[[103.395,1.925]],r:24,v:WIRE,ch:'Shades in the Pitiless Rain',pp:'38–39',
  q:[['That dawn Fong Kiap had carried out a kati of pork between her thighs, Big Dog Tsou three messages on thin cigarette paper in his mouth','p. 39'],['We are between fire and water, we the people','Fong Kiap, p. 27']],
  file:'A checkpoint: wire gates, a police post and a curfew. Food outside the wire is a crime.',
  inside:'The body is the real map. Pork, bullets and messages cross the gate inside clothes and mouths.',
@@ -146,17 +148,17 @@ const S=[
  file:'Three grades of prisoner, black, grey and white, behind triple wire, inspected once a year by a committee of the powerful.',
  inside:'The detainees cut the wire that encloses others. Big Dog Tsou, promoted to "white," sews dresses for the officers\' wives and listens.',
  prompt:'The camp sorts people into black, grey and white. How does the novel turn a classification system into a place?'},
-{c:2,t:'The deportation ship',place:'Singapore harbour, bound for China',kind:'real',kl:'Unnamed port, placed at Singapore',ll:[103.85,1.262],out:[[3750,-3780],[3950,-4500]],v:SG,ch:'Seed of Ants',pp:'172–176',
+{c:2,t:'The deportation ship',place:'Singapore harbour, bound for China',kind:'fict',kl:'Fictional place, placed at Singapore',ll:[103.85,1.262],out:[[3750,-3780],[3950,-4500]],v:SG,ch:'Seed of Ants',pp:'172–176',
  q:[['from the known and tasted terrors to the unknown land, the land of his ancestors, China','p. 175']],
  file:'"A hopeless case, incapable of reform, to be deported." Neo leaves with two hundred and fifty-eight others.',
  inside:'Below deck, in third class, families wait "as in a dark tunnel." The rich who paid their way sail first class.',
  prompt:'A line that leaves the map. What does deportation do to the idea of a Malayan nation?'},
-{c:3,t:'The jungle camps',place:'Johore jungle, Inside',kind:'float',kl:'Real region, camps shown as a zone',zone:[[103.3,2.15],[103.55,2.25]],r:70,v:ALL,ch:'Shades in the Pitiless Rain',pp:'45–57',
+{c:3,t:'The jungle camps',place:'Johore jungle, Inside',kind:'float',kl:'Real place, approximate position; camps shown as a zone',zone:[[103.55,2.15]],r:150,v:ALL,ch:'Shades in the Pitiless Rain',pp:'45–57',
  q:[['It is most important not to notice the jungle we live in. To live in it, we must be unaware of it, and walk as if it were the wide streets of a city.','Chan Ah Pak\'s diary, p. 49']],
  file:'"The enemy, Brobdingnag": the green mass the whole campaign is fought against, dotted with known terrorist camps.',
  inside:'A city with streets, couriers, meetings, a newspaper and quotas. Small Cloud is captured washing clothes by the river.',
  prompt:'The novel\'s opening calls the jungle "the enemy." The diary calls it a city. Who is right, and how should a map draw it?'},
-{c:4,t:'The House of Quo',place:'Singapore and Johore',kind:'approx',kl:'Fictional house, placed in Singapore',ll:[103.82,1.31],out:'quo',v:{cx:3000,cy:-4350,w:1900},ch:'Seed of Ants; Jocund Rolls the Wheel',pp:'58–62, 204–230',
+{c:4,t:'The House of Quo',place:'Singapore and Johore',kind:'fict',kl:'Fictional place, placed in Singapore',ll:[103.82,1.31],out:'quo',v:{cx:3000,cy:-4350,w:1900},ch:'Seed of Ants; Jocund Rolls the Wheel',pp:'58–62, 204–230',
  q:[['in Manila, in Saigon, in Djakarta, in Singapore, in Bangkok, and in Rangoon','p. 229'],['There was Sen, the son in the jungle.','p. 208']],
  file:'A loyal millionaire, wooed for the Councils. "In this war Malaya was RUBBER, and not people; a FACTOR, not a country."',
  inside:'Quo Boon\'s favourite son, Sen, is the Politburo man in the jungle. The mansion and the jungle are joined by blood.',
@@ -177,7 +179,7 @@ const pt=ll=>A(ll[0],ll[1]);
 const grid=[];for(let lo=102.5;lo<=104.5;lo+=.25){const[a,b]=[A(lo,.8),A(lo,3.2)];grid.push(`M${a[0]},${a[1]}L${b[0]},${b[1]}`)}
 for(let la=1;la<=3.2;la+=.25){const[a,b]=[A(102.2,la),A(104.8,la)];grid.push(`M${a[0]},${a[1]}L${b[0]},${b[1]}`)}
 const bad=[['Kulai',103.6,1.667],['Yong Peng',103.067,2.0],['Labis',103.02,2.382]];
-const sgp=A(103.82,1.29), hq=pt([103.765,1.470]), jun=A(103.35,2.2), labis=A(103.02,2.38);
+const sgp=A(103.82,1.29), hq=pt([103.765,1.470]), jun=A(103.48,2.2), labis=A(103.02,2.38);
 const routes=[[103.82,1.35,103.6,1.66,103.35,2.1],[103.9,1.38,103.95,1.75,103.6,2.25],[103.7,1.35,103.4,1.5,103.06,2.01],[103.75,1.4,103.2,1.6,102.82,2.4],[103.85,1.38,104.1,1.6,103.84,2.43]].map(r=>{const a=A(r[0],r[1]),b=A(r[2],r[3]),c=A(r[4],r[5]);return `M${a}Q${b} ${c}`});
 const ahmei=`M${labis}Q${A(103.2,2.3)} ${jun}Q${A(103.5,1.8)} ${hq}L${pt([103.762,1.4572])}`;
 const mother=`M${sgp}C${A(103.7,1.4)} ${A(103.9,1.7)} ${A(103.6,1.9)}S${A(103.3,1.95)} ${jun}`;
@@ -205,7 +207,7 @@ function scaleText(){const k=vw/pw;for(const t of svg.querySelectorAll('.sc,.mk 
  for(const g of svg.querySelectorAll('.mk circle.dot'))g.setAttribute('r',6*k);for(const g of svg.querySelectorAll('.mk circle.hit'))g.setAttribute('r',16*k);
  for(const r of svg.querySelectorAll('#fileL rect')){r.setAttribute('width',8*k);r.setAttribute('height',8*k);r.setAttribute('x',-4*k);r.setAttribute('y',-4*k)}
  for(const t of svg.querySelectorAll('#fileL g text')){t.setAttribute('x',10*k);t.setAttribute('y',4*k)}
- for(const t of svg.querySelectorAll('.mk text')){t.setAttribute('x',10*k);t.setAttribute('y',4*k)}
+ for(const t of svg.querySelectorAll('.mk:not(.zn) text')){t.setAttribute('x',10*k);t.setAttribute('y',4*k)}
 }
 let vw=1,pw=900;function setVB(){const f=svg.getBoundingClientRect();pw=f.width||900;const ar=f.height/f.width||.7;vw=Math.max(vb.w,.72*vb.w/ar);const h=vw*ar;svg.setAttribute('viewBox',`${vb.cx-vw/2} ${vb.cy-h/2} ${vw} ${h}`);scaleText()}
 const ro=new ResizeObserver(setVB);ro.observe(svg);
@@ -230,15 +232,19 @@ svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.exp(e.deltaY*0.0
 document.getElementById('zIn').onclick=()=>zoomAt(.7);document.getElementById('zOut').onclick=()=>zoomAt(1/.7);document.getElementById('zReset').onclick=()=>fly(S[cur].v);
 function marks(){
  const z=svg.querySelector('#zones'),m=svg.querySelector('#mks'),o=svg.querySelector('#outs');
- z.innerHTML=S.map((s,i)=>s.kind!=='float'?'':s.zone.map(ll=>{const p=pt(ll);return `<ellipse cx="${p[0]}" cy="${p[1]}" rx="${s.r||45}" ry="${(s.r||45)*.75}" fill="var(--acc)" opacity="${i===cur||(S[cur].also||[]).includes(i)?.3:.1}" filter="url(#bl)"/>`}).join('')).join('');
+ const ZS=S.map((s,i)=>i).filter(i=>S[i].kind==='float').sort((a,b)=>(S[b].r||45)-(S[a].r||45));
+ const lit=i=>i===cur||(S[cur].also||[]).includes(i);
+ z.innerHTML=ZS.map(i=>{const s=S[i],p=pt(s.zone[0]),rx=s.r||45,ry=rx*.75;return `<ellipse cx="${p[0]}" cy="${p[1]}" rx="${rx}" ry="${ry}" fill="var(--acc)" opacity="${lit(i)?.26:.1}" filter="url(#bl)"/><ellipse cx="${p[0]}" cy="${p[1]}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--acc)" stroke-width="${i===cur?1.8:1.2}" stroke-dasharray="5 4" opacity="${lit(i)?.95:.5}" vector-effect="non-scaling-stroke"/>`}).join('');
  const s=S[cur];let out='';
- if(s.out==='quo'){const a=pt(s.ll);if(mode==='file'){const cp=pt(S.find(x=>x.grades).zone[0]);out=`<path d="M${a}L${cp}" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/><text class="sc" x="${cp[0]-14}" y="${cp[1]-12}" text-anchor="end" fill="#444">Quo Boon's camp visit</text>`}else{out=`<path d="M${a}Q${A(103.7,1.8)} ${jun}" fill="none" stroke="var(--thr)" stroke-width="2" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/><text class="sc" x="${jun[0]+12}" y="${jun[1]+30}" fill="var(--acc)">Sen, Quo Boon's son, in the jungle</text>`}}
+ if(s.out==='quo'){const a=pt(s.ll);if(mode==='file'){const cp=pt(S.find(x=>x.grades).zone[0]);out=`<path d="M${a}L${cp}" fill="none" stroke="#1c1c1c" stroke-width="1.6" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/><text class="sc" x="${cp[0]-24}" y="${cp[1]+4}" text-anchor="end" fill="#444">Quo Boon's camp visit</text>`}else{out=`<path d="M${a}Q${A(103.7,1.8)} ${jun}" fill="none" stroke="var(--thr)" stroke-width="2" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/><text class="sc" x="${jun[0]+12}" y="${jun[1]+30}" fill="var(--acc)">Sen, Quo Boon's son, in the jungle</text>`}}
  if(s.t==='The Straits'&&mode==='file'){const a=pt(s.ll),b=A(103.766,1.461),c=A(103.7708,1.4345),d=A(103.775,1.426);out+=`<path d="M${a}L${b}L${c}L${d}" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/><text class="sc" x="${d[0]-1.5}" y="${d[1]+4.5}" text-anchor="end" fill="var(--acc)">Honeymoon in the police chief's car</text>`}
  if(Array.isArray(s.out)){const a=pt(s.ll);out=`<path d="M${a}Q${s.out[0]} ${s.out[1]}" fill="none" stroke="var(--thr)" stroke-width="2" marker-end="url(#ar)" vector-effect="non-scaling-stroke"/><text class="sc" x="${s.out[1][0]-200}" y="${s.out[1][1]+10}" fill="var(--acc)">to China</text>`}
- if(s.also){s.also.forEach(j=>{const p=pt(S[j].zone[0]);out+=`<text class="sc" x="${p[0]+20}" y="${p[1]-40}" fill="var(--acc)">${j===7?'The jungle':''}</text>`});out+=`<text class="sc" x="${pt(s.zone[0])[0]-26}" y="${pt(s.zone[0])[1]+4}" text-anchor="end" fill="var(--acc)">The wire</text>`}
+ if(s.also){s.also.forEach(j=>{const p=pt(S[j].zone[0]);out+=`<text class="sc" x="${p[0]}" y="${p[1]+4}" text-anchor="middle" fill="var(--acc)">${j===7?'The jungle':''}</text>`});out+=`<text class="sc" x="${pt(s.zone[0])[0]+6}" y="${pt(s.zone[0])[1]+30}" fill="var(--acc)">The wire</text>`}
  if(s.grades&&mode==='file'){const p=pt(s.zone[0]);out+=`<g transform="translate(${p[0]},${p[1]})">`+[3.4,4.9,6.4].map(r=>`<circle r="${r}" fill="none" stroke="#1c1c1c" stroke-width="1" stroke-dasharray="2 2" vector-effect="non-scaling-stroke"/>`).join('')+`</g>`}
  o.innerHTML=out;
- m.innerHTML=S.map((s,i)=>{const p=s.at?pt(s.at):s.kind==='float'?pt(s.zone[0]):pt(s.ll);return `<g class="mk${i===cur?' on':''}" data-i="${i}" transform="translate(${p})" tabindex="0" role="button" aria-label="${esc(s.t)}"><circle class="hit" r="16" fill="transparent"/><circle class="dot" r="6"/><text x="10" y="4">${i+1}</text></g>`}).join('');
+ const mk=(i,body)=>`<g class="mk${S[i].kind==='float'?' zn':''}${i===cur?' on':''}" data-i="${i}" transform="translate(${S[i].kind==='float'?pt(S[i].zone[0]):pt(S[i].ll)})" tabindex="0" role="button" aria-label="${esc(S[i].t)}">${body}</g>`;
+ m.innerHTML=ZS.map(i=>{const rx=S[i].r||45,ry=rx*.75;return mk(i,`<ellipse class="hit" rx="${rx}" ry="${ry}" fill="transparent"/><text class="zt" x="0" y="${-ry-5}" text-anchor="middle">${i+1}</text>`)}).join('')
+  +S.map((s,i)=>s.kind==='float'?'':mk(i,`<circle class="hit" r="16" fill="transparent"/><circle class="dot" r="6"/><text x="10" y="4">${i+1}</text>`)).join('');
  scaleText();
 }
 const LINES={routes:[1],ahmei:[1,9],mother:[7]};
@@ -246,12 +252,12 @@ function showLines(){const on=(k)=>LINES[k].includes(cur);
  svg.querySelector('#lnRoutes').style.display=on('routes')?'':'none';
  svg.querySelector('#lnAhMei').style.display=on('ahmei')?'':'none';
  svg.querySelector('#lnMother').style.display=on('mother')?'':'none';
- const z=`<div><span style="width:20px;text-align:center;color:var(--acc);opacity:.5">●</span>Fictional place, shown as a zone</div>`;
+ const z=`<div><span style="width:18px;height:11px;border:1.5px dashed var(--acc);border-radius:50%;background:rgba(160,30,30,.12);box-sizing:border-box;margin:0 1px"></span>Zone: a place with no exact position</div>`;
  legend.innerHTML=(mode==='file'
   ?(on('routes')?`<div><i></i>"Probable courier routes", schematic</div>`:'')+(S[cur].grades?`<div><span style="width:20px;text-align:center">◎</span>The camp's fenced grades, black to white (schematic)</div>`:'')+`<div><span style="width:20px;text-align:center;color:var(--acc)">■</span>"Bad spots" named in the novel</div>`
   :(on('ahmei')?`<div><i style="border-top-style:solid"></i>Ah Mei's path, Labis to the Straits</div>`:'')+(on('mother')?`<div><i style="border-top-style:dotted;border-color:var(--ink)"></i>A courier's way (schematic)</div>`:''))+z;}
 function render(){
- const s=S[cur],kindLab=s.kl||{real:'Real place',approx:'Real place, approximate position',float:'Fictional place, shown as a zone'}[s.kind];
+ const s=S[cur],kindLab=s.kl||{real:'Real place',approx:'Real place, approximate position',float:'Fictional place, shown as a zone',fict:'Fictional place'}[s.kind];
  panel.innerHTML=`<h2>${esc(s.t)}</h2><div class="meta"><span>${esc(kindLab)}</span></div>
  <div class="lens"><b>${mode==='file'?'As the File sees it':'As it is lived Inside'}</b>${esc(mode==='file'?s.file:s.inside)}</div>
  ${s.reading?`<div class="todo"><b>Analysis</b><p>${esc(s.reading)}</p></div>`:''}`;
